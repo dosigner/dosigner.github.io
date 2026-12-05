@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <style>
+    .rim { stroke: none; }
+    @media (prefers-color-scheme: dark) {
+      .rim { stroke: #33373C; stroke-width: 1; }
+    }
+  </style>
+  <rect width="32" height="32" rx="7" fill="#14161A"/>
+  <rect class="rim" x="0.5" y="0.5" width="31" height="31" rx="6.5" fill="none"/>
+  <path d="M16 4H22V16L16 22H4V16H15L16 15Z" fill="#EEF0EC"/>
+  <polygon points="18.8,23.5 23.5,18.8 28.2,23.5 23.5,28.2" fill="#A85426"/>
+  <polygon points="18.8,23.5 23.5,18.8 25.85,21.15 21.15,25.85" fill="#DF9B70"/>
+</svg>
