@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="100%" height="100%">
+  <!-- Static fallback for the hero shader: same geometry as src/components/heroOptics.ts
+       (focus 0.62/0.60 uv on the prism entry face, four input rays, one-sided
+       normal-dispersion fan: red bends least, violet most). -->
+  <defs>
+    <pattern id="taps" x="13" y="3" width="30" height="30" patternUnits="userSpaceOnUse">
+      <circle cx="15" cy="15" r="1.6" fill="#E8EAE6" fill-opacity="0.05" />
+    </pattern>
+    <filter id="haze" x="-20%" y="-50%" width="140%" height="200%">
+      <feGaussianBlur stdDeviation="3" />
+    </filter>
+    <radialGradient id="core" cx="992" cy="360" r="170" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFF6E6" stop-opacity="1" />
+      <stop offset="0.06" stop-color="#FAD18C" stop-opacity="0.85" />
+      <stop offset="0.25" stop-color="#FAD18C" stop-opacity="0.22" />
+      <stop offset="1" stop-color="#FAD18C" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="spill" cx="992" cy="360" r="520" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FAD18C" stop-opacity="0.10" />
+      <stop offset="1" stop-color="#FAD18C" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="well" cx="300" cy="460" r="720" gradientTransform="translate(300 460) scale(1 0.5) translate(-300 -460)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#000000" stop-opacity="0.92" />
+      <stop offset="0.7" stop-color="#000000" stop-opacity="0.6" />
+      <stop offset="1" stop-color="#000000" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="ray" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#DBD9CF" stop-opacity="0.14" />
+      <stop offset="1" stop-color="#FAD18C" stop-opacity="0.72" />
+    </linearGradient>
+    <!-- 720 nm (top, least deviated) to 390 nm (bottom), stops spaced in 1/wavelength^2 -->
+    <linearGradient id="spectrum" x1="0" y1="377" x2="0" y2="694" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7A1410" stop-opacity="0" />
+      <stop offset="0.05" stop-color="#C02818" />
+      <stop offset="0.11" stop-color="#E0301E" />
+      <stop offset="0.19" stop-color="#F0861E" />
+      <stop offset="0.27" stop-color="#C4D030" />
+      <stop offset="0.38" stop-color="#3DC24E" />
+      <stop offset="0.52" stop-color="#2593C8" />
+      <stop offset="0.7" stop-color="#3050E0" />
+      <stop offset="0.9" stop-color="#6E3BC4" />
+      <stop offset="1" stop-color="#3A1E6A" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="fanFade" x1="1030" y1="0" x2="1600" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff" stop-opacity="0.72" />
+      <stop offset="0.35" stop-color="#fff" stop-opacity="0.52" />
+      <stop offset="1" stop-color="#fff" stop-opacity="0.28" />
+    </linearGradient>
+    <mask id="fanMask" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="900">
+      <rect width="1600" height="900" fill="url(#fanFade)" />
+    </mask>
+  </defs>
+
+  <rect width="1600" height="900" fill="#000000" />
+  <rect width="1600" height="900" fill="url(#taps)" />
+  <rect width="1600" height="900" fill="url(#spill)" />
+
+  <!-- Exit spectrum: angular dispersion from the aperture -->
+  <g filter="url(#haze)" mask="url(#fanMask)">
+    <polygon points="1030,359 1600,377 1600,694 1030,361" fill="url(#spectrum)" />
+  </g>
+
+  <!-- Input rays converging on the prism entry face -->
+  <g stroke="url(#ray)" fill="none" stroke-linecap="round">
+    <g filter="url(#haze)" stroke-width="7" opacity="0.26">
+      <line x1="-32" y1="90" x2="992" y2="360" />
+      <line x1="-32" y1="180" x2="992" y2="360" />
+      <line x1="-32" y1="270" x2="992" y2="360" />
+      <line x1="-32" y1="342" x2="992" y2="360" />
+    </g>
+    <g stroke-width="1.6">
+      <line x1="-32" y1="90" x2="992" y2="360" />
+      <line x1="-32" y1="180" x2="992" y2="360" />
+      <line x1="-32" y1="270" x2="992" y2="360" />
+      <line x1="-32" y1="342" x2="992" y2="360" />
+    </g>
+  </g>
+
+  <circle cx="992" cy="360" r="170" fill="url(#core)" />
+
+  <!-- Prism (the dispersing element) and focus reticle -->
+  <polygon points="973,393 1049,393 1011,327" fill="#E8EAE6" fill-opacity="0.05" stroke="#E8EAE6" stroke-opacity="0.62" stroke-linejoin="round" />
+  <g stroke="#38BDF8" stroke-width="1.5">
+    <line x1="999" y1="360" x2="1011" y2="360" />
+    <line x1="985" y1="360" x2="973" y2="360" />
+    <line x1="992" y1="367" x2="992" y2="379" />
+    <line x1="992" y1="353" x2="992" y2="341" />
+  </g>
+
+  <rect width="1600" height="900" fill="url(#well)" />
+</svg>
